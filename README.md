@@ -1,6 +1,6 @@
 # Zephyr development environment container
 
-This repository hosts tools, packages, and various utilities required to run Zephyr RTOS applications inside a Docker container. The base Docker image uses Ubuntu 24.04. The image is built with GitHub Actions for x86-64 and ARM64 architectures. The built image is tagged with the latest commit hash, which makes it easy to pin a specific image version. The latest version can also be pulled with the `latest` tag. For an example of how to use this image and how to structure the required directories and files, see the [ztemplate](https://github.com/paradajz/ztemplate) repository. Custom Zephyr applications and modules can be based on that repository.
+This repository hosts tools, packages, and various utilities required to run Zephyr RTOS applications inside a Docker container. The base Docker image uses Ubuntu 26.04. The image is built with GitHub Actions for x86-64 and ARM64 architectures. The built image is tagged with the latest commit hash, which makes it easy to pin a specific image version. The latest version can also be pulled with the `latest` tag. For an example of how to use this image and how to structure the required directories and files, see the [ztemplate](https://github.com/paradajz/ztemplate) repository. Custom Zephyr applications and modules can be based on that repository.
 
   - [Zephyr version and `west.yml`](#zephyr-version-and-westyml)
   - [Patching Zephyr](#patching-zephyr)

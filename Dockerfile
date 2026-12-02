@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG project_dir=project
 ARG toolchains_path=/opt/toolchains
@@ -32,6 +32,7 @@ apt-get install --no-install-recommends -y \
 bsdmainutils \
 ca-certificates \
 ccache \
+clang \
 clang-format \
 clang-tidy \
 clangd \
@@ -67,9 +68,6 @@ zip \
 && \
 rm -rf /var/lib/apt/lists/*
 
-# Needed for CodeChecker so that the detection of other clang tools works
-RUN ln -s /usr/bin/clang-18 /usr/bin/clang
-
 RUN locale-gen en_US.UTF-8
 
 RUN \
@@ -102,22 +100,22 @@ WORKDIR ${zephyr_ws}
 # that west update works once the repository is mounted to the container.
 # Finally, add importing of west.yml located in the project directory.
 
-ADD west.yml ${zephyr_ws}/west.yml
+COPY --chown=ubuntu:ubuntu west.yml ${zephyr_ws}/west.yml
 
 RUN \
 python3 -m venv ${zephyr_ws}/.venv && \
 . ${zephyr_ws}/.venv/bin/activate && \
-pip install --no-cache-dir west codechecker && \
+pip install --no-cache-dir west && \
 mkdir -p ${zephyr_ws}/${project_dir} && \
 cd ${zephyr_ws}/${project_dir} && \
 west init --mf ../west.yml -l . && \
 west update ${west_update_args} && \
+west packages pip --install -- codechecker && \
 west zephyr-export && \
-west packages pip --install && \
 rm -rf /home/ubuntu/.cache/pip && \
 cd ${zephyr_ws} && \
 rm -rf ${zephyr_ws}/${project_dir} && \
-sudo tee -a west.yml <<EOF
+tee -a west.yml <<EOF
   self:
     import: west.yml
 EOF
