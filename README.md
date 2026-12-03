@@ -1,6 +1,6 @@
 # Zephyr development environment container
 
-This repository hosts tools, packages, and various utilities required to run Zephyr RTOS applications inside a Docker container. The base Docker image uses Ubuntu 26.04. The image is built with GitHub Actions for x86-64 and ARM64 architectures. The built image is tagged with the latest commit hash, which makes it easy to pin a specific image version. The latest version can also be pulled with the `latest` tag. For an example of how to use this image and how to structure the required directories and files, see the [ztemplate](https://github.com/paradajz/ztemplate) repository. Custom Zephyr applications and modules can be based on that repository.
+This repository hosts tools, packages, and various utilities required to run Zephyr RTOS applications inside a Docker container. The base Docker image uses Ubuntu 26.04. The image is built with GitHub Actions for x86-64 and ARM64 architectures. The built image is tagged with the latest commit hash, which makes it easy to pin a specific image version. The latest version can also be pulled with the `latest` tag. For an example of how to use this image and how to structure the required directories and files, see the [ztemplate](https://github.com/somemisopaste/ztemplate) repository. Custom Zephyr applications and modules can be based on that repository.
 
   - [Zephyr version and `west.yml`](#zephyr-version-and-westyml)
   - [Patching Zephyr](#patching-zephyr)
@@ -81,7 +81,7 @@ The `board` key sets the board to build the application for. To see the availabl
 
 #### `cmake-file`
 
-Sets the CMake file that defines the build configuration for a preset. The path is relative to the `app` directory. The base `CMakeLists.txt` in the `app` directory must exist but only includes boilerplate required for the Zephyr build system and the `presets.yml` support and also to include the specified `cmake-file`. See the [ztemplate repository](https://github.com/paradajz/ztemplate/blob/master/app/CMakeLists.txt) for an example. It's recommended, though not required, to name the file after the preset.
+Sets the CMake file that defines the build configuration for a preset. The path is relative to the `app` directory. The base `CMakeLists.txt` in the `app` directory must exist but only includes boilerplate required for the Zephyr build system and the `presets.yml` support and also to include the specified `cmake-file`. See the [ztemplate repository](https://github.com/somemisopaste/ztemplate/blob/master/app/CMakeLists.txt) for an example. It's recommended, though not required, to name the file after the preset.
 
 #### `overlay-file`
 
@@ -117,7 +117,7 @@ For tests, the Twister test runner from the Zephyr project is used. Tests should
     ├── src
 ```
 
-From a Zephyr standpoint, a test is just a regular application. Like a normal application, a test requires `CMakeLists.txt` but also a `testcase.yaml` file. An example `CMakeLists.txt` for a test can be seen in the [ztemplate repository](https://github.com/paradajz/ztemplate/blob/master/tests/src/dummy/CMakeLists.txt). For more information about the `testcase.yaml` file, check the [official Zephyr documentation](https://docs.zephyrproject.org/latest/develop/test/twister.html). To build all tests, run the following:
+From a Zephyr standpoint, a test is just a regular application. Like a normal application, a test requires `CMakeLists.txt` but also a `testcase.yaml` file. An example `CMakeLists.txt` for a test can be seen in the [ztemplate repository](https://github.com/somemisopaste/ztemplate/blob/master/tests/src/dummy/CMakeLists.txt). For more information about the `testcase.yaml` file, check the [official Zephyr documentation](https://docs.zephyrproject.org/latest/develop/test/twister.html). To build all tests, run the following:
 
 ```
 make tests
@@ -155,7 +155,7 @@ To format the code run the following:
 make format
 ```
 
-In the [template repository](https://github.com/paradajz/ztemplate), each file is automatically formatted when saved if Visual Studio Code is used.
+In the [template repository](https://github.com/somemisopaste/ztemplate), each file is automatically formatted when saved if Visual Studio Code is used.
 
 ### Code checking
 
